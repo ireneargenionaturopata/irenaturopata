@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Irene Argenio, naturopata a Roma. Riflessologia plantare, massaggi, linfodrenaggio e consulenze naturopatiche negli studi Osteonatura ed Eagles Studio. Prenota online o regala un buono.">
+<meta name="description" content="Irene Argenio, Naturopata a Roma. Riflessologia plantare, massaggi, linfodrenaggio e consulenze naturopatiche negli studi Osteonatura ed Eagles Studio. Prenota online o regala un buono.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Irene Argenio · Naturopata a Roma">
 <meta property="og:description" content="Riflessologia plantare, massaggi e consulenze naturopatiche. Prenota online o regala un buono.">
@@ -71,7 +71,7 @@ section{padding:64px 0}
 header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid #F0E4EC}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
 .brand{font-family:var(--display);font-size:22px;text-decoration:none;color:var(--ink);line-height:1.1}
-.brand small{display:block;font-family:var(--hand);font-size:20px;color:var(--leaf)}
+.brand small{display:inline;font-family:var(--hand);font-size:22px;color:var(--leaf);margin-left:4px}
 .nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
 .nav ul a{text-decoration:none;color:var(--ink);font-weight:500}
 .nav ul a:hover{color:var(--leaf);text-decoration:underline;text-underline-offset:5px}
@@ -132,8 +132,8 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper
 .facts{display:grid;align-content:start}
 .fact{display:flex;gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px dashed var(--sage)}
 .fact b{font-family:var(--display);font-weight:400;font-size:34px;color:var(--leaf);min-width:72px}
-.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.chip{border:1.5px solid #C2D6BA;border-radius:999px;padding:6px 14px;font-size:16px;color:var(--leaf);background:#F4F8F1}
+.tools{display:flex;flex-wrap:wrap;gap:5px;margin-top:16px}
+.chip{border:1.5px solid #C2D6BA;border-radius:999px;padding:3px 9px;font-size:13px;color:var(--leaf);background:#F4F8F1}
 
 /* Come ti senti */
 .mood{text-align:left}
@@ -364,7 +364,7 @@ footer .disc{margin-top:32px;padding-top:20px;border-top:1px solid #ffffff22;fon
 @media (min-width:761px){.faq-overlay{align-items:center}.faq-panel{border-radius:24px}}
 .preg-teaser{margin-top:22px;display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;border:1.5px solid #F3C6CE;background:linear-gradient(135deg,#FDF1F3,#FBF6EE);text-decoration:none;color:var(--ink)}
 .preg-teaser:hover{border-color:#E59AA9}
-.preg-teaser .preg-ic.sm{width:48px;height:48px;font-size:24px;flex:none;display:grid;place-items:center;border-radius:50%;background:#fff;border:1.5px solid #F3C6CE}
+.preg-teaser .preg-ic.sm{width:58px;height:58px;font-size:24px;flex:none;display:grid;place-items:center;border-radius:50%;background:#fff;border:1.5px solid #F3C6CE}
 .preg-teaser .go{margin-left:auto;font-weight:700;color:#B0566C;white-space:nowrap}
 .first-link{font-weight:700;color:var(--leaf)}
 .pop .pregnancy{margin-top:8px;border:0;background:none;padding:0}
@@ -434,6 +434,8 @@ footer .disc{margin-top:32px;padding-top:20px;border-top:1px solid #ffffff22;fon
   #occ-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
   #occ-tabs .tab{flex:none}
 }
+.preg-ic img{width:100%;height:100%;object-fit:contain;border-radius:50%}
+.preg-ic{overflow:hidden}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"HealthAndBeautyBusiness","name":"Irene Argenio Naturopata","telephone":"+393928938682","email":"argenioirene@gmail.com","vatID":"IT17500241009","priceRange":"55–70 €",
@@ -448,7 +450,7 @@ footer .disc{margin-top:32px;padding-top:20px;border-top:1px solid #ffffff22;fon
 <a class="xmas-strip hidden" id="xmas-strip" href="#buoni">🎄 <b>Buoni regalo di Natale</b>: fino a 30 € in meno <span aria-hidden="true">→</span></a>
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#top"><span>Irene Argenio<small>naturopata</small></span></a>
+    <a class="brand" href="#top"><span>Irene Argenio <small>Naturopata</small></span></a>
     <ul>
       <li><a href="#chi-sono">Chi sono</a></li>
       <li><a href="#trattamenti">Trattamenti</a></li>
@@ -489,8 +491,7 @@ footer .disc{margin-top:32px;padding-top:20px;border-top:1px solid #ffffff22;fon
   <section class="about" id="chi-sono">
     <div class="wrap about-grid">
       <div>
-        <p class="eyebrow">Chi sono</p>
-        <h2 style="margin:10px 0 22px">Quello che amo di più del mio lavoro è la relazione con te.</h2>
+        <h2 style="margin:0 0 22px">Quello che amo di più del mio lavoro è la relazione con te.</h2>
         <p>Mi piace quando arrivi in studio e mi racconti come stai. Insieme proviamo a guardare con occhi diversi quello che senti e quello che ti sta succedendo.</p>
         <p>Poi ti accompagno con quello che offre la natura, cioè piante, gemme e oli essenziali, e con le mani, attraverso la riflessologia e il massaggio.</p>
         <div class="tools">
@@ -510,11 +511,11 @@ footer .disc{margin-top:32px;padding-top:20px;border-top:1px solid #ffffff22;fon
     <div class="wrap">
       <p class="eyebrow">I trattamenti</p>
       <h2 style="margin-top:10px">Cosa facciamo insieme</h2>
-      <p class="lead" style="margin-top:14px">Ogni studio ha i suoi trattamenti. Scegli lo studio per vederli: tutti durano 60 minuti.</p>
+      <p class="lead" style="margin-top:14px">Ogni studio ha i suoi trattamenti. Scegli lo studio per vederli.</p>
       <div class="tabs" role="tablist" aria-label="Scegli lo studio" id="studio-tabs"></div>
       <p class="studio-info" id="studio-info"></p>
       <div class="cards" id="cards"></div>
-      <a class="preg-teaser" href="#gravidanza"><span class="preg-ic sm" aria-hidden="true">🤰</span><span><b>Percorso di riflessologia in gravidanza</b><br><span class="hint">Dal 4° mese · in tutti e due gli studi</span></span><span class="go">Scopri →</span></a>
+      <a class="preg-teaser" href="#gravidanza"><span class="preg-ic sm" aria-hidden="true"><img src="img/piede.jpg" alt=""></span><span><b>Percorso di riflessologia in gravidanza</b><br><span class="hint">Dal 4° mese · in tutti e due gli studi</span></span><span class="go">Scopri →</span></a>
       <div class="gallery" aria-label="Foto dallo studio">
         <img loading="lazy" decoding="async" src="img/studio1.jpg" alt="Riflessologia plantare in studio">
         <img loading="lazy" decoding="async" src="img/oli.jpg" alt="Una goccia di olio essenziale cade da una pipetta">
@@ -567,7 +568,7 @@ footer .disc{margin-top:32px;padding-top:20px;border-top:1px solid #ffffff22;fon
     <div class="wrap">
       <p class="eyebrow">Buoni regalo</p>
       <h2 style="margin-top:10px">Regala un momento di benessere</h2>
-      <p class="lead" style="margin-top:14px">Componi il tuo buono qui sotto: lo vedi prendere forma mentre scrivi. Poi mandami la richiesta su WhatsApp con un tocco.</p>
+      <p class="lead" style="margin-top:14px">Scegli cosa regalare, scrivi il nome e una dedica: il buono si crea qui sotto mentre scrivi. Poi lo ricevi per email o WhatsApp, oppure lo ritiri in studio nella sua confezione.</p>
 
       <div class="promo-banner hidden" id="promo-banner"><span style="font-size:26px" aria-hidden="true">🎄</span><p><span class="big">Più regali, più risparmi</span><span id="promo-text"></span></p></div>
       <div class="tabs" role="tablist" aria-label="Occasione" id="occ-tabs"></div>
@@ -734,9 +735,7 @@ footer .disc{margin-top:32px;padding-top:20px;border-top:1px solid #ffffff22;fon
     <div class="faq-panel">
       <button type="button" class="faq-close" aria-label="Chiudi">×</button>
       <div class="pregnancy">
-        <div class="preg-ic" aria-hidden="true">
-          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="9" r="4.5"/><path d="M19 15c-3 3-4 8-3 12l2 5v12M26 15c2 2 3 4 3 6 6 1 9 6 7 11-2 4-7 5-11 4l-1 8"/><path d="M28 27c2 0 4 1 5 3"/></svg>
-        </div>
+        <div class="preg-ic" aria-hidden="true"><img src="img/piede.jpg" alt=""></div>
         <div>
           <p class="eyebrow">In tutti e due gli studi</p>
           <h3 style="margin:6px 0 10px">Percorso di riflessologia in gravidanza</h3>
@@ -805,7 +804,7 @@ footer .disc{margin-top:32px;padding-top:20px;border-top:1px solid #ffffff22;fon
     <div class="cols">
       <div>
         <p style="font-family:var(--display);font-size:26px;color:#fff">Irene Argenio</p>
-        <p style="font-family:var(--hand);font-size:24px;color:var(--calendula)">naturopata a Roma</p>
+        <p style="font-family:var(--hand);font-size:24px;color:var(--calendula)">Naturopata a Roma</p>
       </div>
       <div>
         <p><b style="color:#fff">Contatti</b></p>
@@ -825,7 +824,7 @@ footer .disc{margin-top:32px;padding-top:20px;border-top:1px solid #ffffff22;fon
     <details>
       <summary>Informativa privacy</summary>
       <h4>Chi tratta i tuoi dati</h4>
-      <p>Irene Argenio, naturopata, P.IVA 17500241009. Per qualsiasi richiesta: <a href="mailto:argenioirene@gmail.com">argenioirene@gmail.com</a>.</p>
+      <p>Irene Argenio, Naturopata, P.IVA 17500241009. Per qualsiasi richiesta: <a href="mailto:argenioirene@gmail.com">argenioirene@gmail.com</a>.</p>
       <h4>Quali dati e perché</h4>
       <p>Questo sito non raccoglie né salva dati: i moduli preparano soltanto un messaggio che decidi tu se inviare su WhatsApp. Ricevo i tuoi dati quando mi scrivi su WhatsApp o per email, prenoti con Cal.com o paghi un trattamento o un buono con SumUp, PayPal o bonifico. Si tratta di nome, contatti, appuntamento, dati del buono regalo e del pagamento. Se compri un buono regalo dal sito, i dati del buono (nomi, dedica, email se scegli di riceverlo così, metodo di pagamento) vengono salvati in un mio foglio Google privato, per prepararlo e mandartelo. Li uso solo per:</p>
       <ul>
