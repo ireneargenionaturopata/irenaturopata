@@ -416,6 +416,24 @@ footer .disc{margin-top:32px;padding-top:20px;border-top:1px solid #ffffff22;fon
 
 .space-name{margin:4px 0 0;font-family:"Caveat",cursive;font-weight:700;font-size:20px;line-height:1.15;color:var(--plum,#7A4E86)}
 .space-tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#5E7A58;background:#EEF4EC;border-radius:999px;padding:4px 10px;margin-right:6px}
+
+/* Telefono: pagina più corta */
+.card .short-m{display:none}
+@media (max-width:760px){
+  .card{padding:20px 20px 16px;gap:8px}
+  .card h3{font-size:22px;line-height:1.15}
+  .card .price{top:18px;right:18px;font-size:21px;padding:3px 12px}
+  .card .short{display:none}
+  .card .short-m{display:block}
+  .card-actions{grid-template-columns:auto 1fr;gap:4px 14px}
+  .card-actions .more{grid-column:auto;order:2}
+  .card-actions .more[open]{grid-column:1/-1;order:3}
+  .cards{gap:14px}
+  .about-img{aspect-ratio:16/10 !important;margin-top:18px}
+  .gallery img{flex:0 0 40%}
+  #occ-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  #occ-tabs .tab{flex:none}
+}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"HealthAndBeautyBusiness","name":"Irene Argenio Naturopata","telephone":"+393928938682","email":"argenioirene@gmail.com","vatID":"IT17500241009","priceRange":"55–70 €",
@@ -943,10 +961,10 @@ function renderCards(){
       <h3>${name}</h3>
             <p class="dur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>60 min · ${id==="o-nat" ? "scheda personalizzata inclusa" : "mini consulenza inclusa"}</p>
       <p class="price">${PRICES[id]} €</p>
-      <p>${short}</p>
+      <p class="short">${short}</p>
       <div class="card-actions">
         <a class="cta" href="${CONFIG.calLinks[curStudio]}" target="_blank" rel="noopener">Prenota</a>
-        <details class="more"><summary>Leggi di più</summary><p>${more}</p>${good?`<p class="good">${good}</p>`:""}<a class="cta-alt" href="#prenota" data-book="${id}">Preferisci scrivermi su WhatsApp?</a></details>
+        <details class="more"><summary>Leggi di più</summary><p class="short-m">${short}</p><p>${more}</p>${good?`<p class="good">${good}</p>`:""}<a class="cta-alt" href="#prenota" data-book="${id}">Preferisci scrivermi su WhatsApp?</a></details>
       </div>
     </article>`).join("");
 }
