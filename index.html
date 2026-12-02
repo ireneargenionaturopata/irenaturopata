@@ -439,6 +439,10 @@ footer .disc{margin-top:32px;padding-top:20px;border-top:1px solid #ffffff22;fon
 .preg-art{display:block;width:130px;height:auto;margin:0 auto 6px}
 .preg-teaser .preg-art.sm{width:62px;margin:0;flex:none}
 @media (min-width:761px){.pregnancy .preg-art{width:160px}}
+.pack-photo{display:flex;flex-direction:column;gap:14px;padding:14px;margin-left:0;margin-right:0}
+.pack-photo img{width:100%;height:auto;display:block;border-radius:16px}
+.pack-photo figcaption{padding:0 4px 4px;line-height:1.5}
+@media (min-width:761px){.pack-photo{flex-direction:row;align-items:center}.pack-photo img{width:46%;flex:none}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"HealthAndBeautyBusiness","name":"Irene Argenio Naturopata","telephone":"+393928938682","email":"argenioirene@gmail.com","vatID":"IT17500241009","priceRange":"55–70 €",
@@ -676,9 +680,10 @@ footer .disc{margin-top:32px;padding-top:20px;border-top:1px solid #ffffff22;fon
         </div>
       </div>
 
-      <div class="pack" style="margin-top:24px" id="pack">
-            <b>Confezione di Natale 2026.</b> Ogni anno la preparo diversa e completamente nuova. La foto di quest'anno arriva presto: intanto lasciati sorprendere.
-          </div>
+      <figure class="pack pack-photo" style="margin-top:24px" id="pack">
+            <img src="img/confezione-natale.jpg" alt="La confezione di Natale aperta, con il buono, due tisane biologiche e alcuni cioccolatini" loading="lazy" decoding="async" width="900" height="805">
+            <figcaption><b>La confezione di Natale 2026.</b> Se scegli di ritirarlo in studio, il buono arriva in questa scatola che, quando si apre, suona una musica di Natale. Dentro trovi anche due tisane biologiche e qualche cioccolatino.</figcaption>
+          </figure>
 
     </div>
   </section>
@@ -1173,7 +1178,7 @@ function updateGift(){
   $("#f-valore").classList.toggle("hidden", kind!=="valore");
   $("#f-studio").classList.toggle("hidden", deliver!=="studio");
   $("#deliver-hint").textContent = deliver==="studio"
-    ? (occ==="natale" ? "Ti preparo il buono nella confezione natalizia e lo ritiri quando vuoi." : "Ti preparo il buono nella sua confezione e lo ritiri quando vuoi.")
+    ? (occ==="natale" ? "Ti preparo il buono nella scatola di Natale che suona quando si apre, e lo ritiri quando vuoi." : "Ti preparo il buono nella sua confezione e lo ritiri quando vuoi.")
     : deliver==="email" ? "Appena ricevo il pagamento, il buono ti arriva per email in PDF, pronto da stampare o inoltrare."
     : "Ti mando il buono digitale su WhatsApp, pronto da inoltrare.";
   $("#f-email").classList.toggle("hidden", deliver!=="email");
