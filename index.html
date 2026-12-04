@@ -440,9 +440,9 @@ footer .disc{margin-top:32px;padding-top:20px;border-top:1px solid #ffffff22;fon
 .preg-teaser .preg-art.sm{width:62px;margin:0;flex:none}
 @media (min-width:761px){.pregnancy .preg-art{width:160px}}
 .pack-photo{display:flex;flex-direction:column;gap:14px;padding:14px;margin-left:0;margin-right:0}
-.pack-photo img{width:100%;height:auto;display:block;border-radius:16px}
+.pack-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pack-grid img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:14px}
 .pack-photo figcaption{padding:0 4px 4px;line-height:1.5}
-@media (min-width:761px){.pack-photo{flex-direction:row;align-items:center}.pack-photo img{width:46%;flex:none}}
+@media (min-width:761px){.pack-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"HealthAndBeautyBusiness","name":"Irene Argenio Naturopata","telephone":"+393928938682","email":"argenioirene@gmail.com","vatID":"IT17500241009","priceRange":"55–70 €",
@@ -681,8 +681,13 @@ footer .disc{margin-top:32px;padding-top:20px;border-top:1px solid #ffffff22;fon
       </div>
 
       <figure class="pack pack-photo" style="margin-top:24px" id="pack">
-            <img src="img/confezione-natale.jpg" alt="La confezione di Natale aperta, con il buono, due tisane biologiche e alcuni cioccolatini" loading="lazy" decoding="async" width="900" height="805">
-            <figcaption><b>La confezione di Natale 2026.</b> Se scegli di ritirarlo in studio, il buono arriva in questa scatola che, quando si apre, suona una musica di Natale. Dentro trovi anche due tisane biologiche e qualche cioccolatino.</figcaption>
+            <div class="pack-grid">
+              <img src="img/confezione-1.jpg" alt="Scatola di Natale aperta con il buono, tisane biologiche e cioccolatini" loading="lazy" decoding="async" width="864" height="1080">
+              <img src="img/confezione-2.jpg" alt="Scatoline verdi con il fiocco, con il buono, tisane e cioccolatini" loading="lazy" decoding="async" width="864" height="1080">
+              <img src="img/confezione-3.jpg" alt="Scatoline rosse Merry Xmas con il buono, tisane e cioccolatini" loading="lazy" decoding="async" width="864" height="1080">
+              <img src="img/confezione-4.jpg" alt="Barattolo con il buono e sacchetti regalo natalizi" loading="lazy" decoding="async" width="864" height="1080">
+            </div>
+            <figcaption><b>Le confezioni di Natale 2026.</b> Se ritiri il buono in studio, la confezione la scegli tu: dentro trovi anche tisane biologiche e qualche cioccolatino.</figcaption>
           </figure>
 
     </div>
@@ -1178,7 +1183,7 @@ function updateGift(){
   $("#f-valore").classList.toggle("hidden", kind!=="valore");
   $("#f-studio").classList.toggle("hidden", deliver!=="studio");
   $("#deliver-hint").textContent = deliver==="studio"
-    ? (occ==="natale" ? "Ti preparo il buono nella scatola di Natale che suona quando si apre, e lo ritiri quando vuoi." : "Ti preparo il buono nella sua confezione e lo ritiri quando vuoi.")
+    ? (occ==="natale" ? "Ti preparo il buono nella confezione di Natale che preferisci, e lo ritiri quando vuoi." : "Ti preparo il buono nella sua confezione e lo ritiri quando vuoi.")
     : deliver==="email" ? "Appena ricevo il pagamento, il buono ti arriva per email in PDF, pronto da stampare o inoltrare."
     : "Ti mando il buono digitale su WhatsApp, pronto da inoltrare.";
   $("#f-email").classList.toggle("hidden", deliver!=="email");
