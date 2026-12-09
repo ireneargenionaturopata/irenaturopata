@@ -51,7 +51,7 @@ h1{font-family:"Young Serif",Georgia,serif;font-weight:400;font-size:clamp(32px,
 .dot{width:12px;height:12px;border-radius:50%;display:inline-block}
 .d-o{background:var(--sage)}.d-e{background:#E2CCE8}
 .day{padding:12px 0;border-top:1px solid var(--edge)}
-.day h3{margin:0 0 8px;font-size:16px;font-weight:700;color:var(--leaf);text-transform:capitalize}
+.day h3{margin:0 0 8px;font-size:16px;font-weight:700;color:var(--leaf);}
 .slots{display:flex;flex-wrap:wrap;gap:8px}
 .slot{display:inline-flex;flex-direction:column;align-items:center;min-width:86px;padding:7px 10px;border-radius:14px;text-decoration:none;color:#1F2E1D;font-weight:700;font-size:16px;line-height:1.15}
 .slot small{font-weight:500;font-size:12.5px}
@@ -136,12 +136,13 @@ function link(s){
 const fDay=new Intl.DateTimeFormat("it-IT",{weekday:"long",day:"numeric",month:"long",timeZone:"Europe/Rome"});
 const fH=new Intl.DateTimeFormat("it-IT",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Rome"});
 const fK=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Rome"});
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 function draw(list){
   const box=$("days");
   if(!list.length){box.innerHTML='<p class="msg">Nelle prossime tre settimane non ci sono orari liberi per questo trattamento. Scrivimi su WhatsApp qui sotto e troviamo un momento.</p>';return}
   const g={};for(const s of list){const k=fK.format(s.t);(g[k]=g[k]||[]).push(s)}
   const keys=Object.keys(g).sort();
-  box.innerHTML=keys.slice(0,shown).map(k=>'<div class="day"><h3>'+fDay.format(g[k][0].t)+'</h3><div class="slots">'+
+  box.innerHTML=keys.slice(0,shown).map(k=>'<div class="day"><h3>'+cap(fDay.format(g[k][0].t))+'</h3><div class="slots">'+
     g[k].map(s=>'<a class="slot '+s.k+'" href="'+link(s)+'">'+fH.format(s.t)+'<small>'+(s.k=="o"?"Osteonatura":"Eagles")+'</small></a>').join("")+'</div></div>').join("")+
     (keys.length>shown?'<button class="more" id="more">Mostra altri giorni</button>':"");
   if(keys.length>shown)$("more").onclick=()=>{shown+=7;draw(list)};
