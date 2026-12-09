@@ -304,6 +304,8 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
 .voucher.t-mamma{--vacc:#A24F6B}
 .voucher.t-altro{--vacc:#4F7457}
 @media (prefers-reduced-motion: reduce){.voucher{transform:none}}
+.gift-open{display:none;width:100%;margin-top:18px}
+.gift-closed #gift-form{display:none}.gift-closed .gift-grid{grid-template-columns:1fr}.gift-closed .gift-open{display:flex}
 .pack{background:var(--card);border:2px dashed var(--xmas);border-radius:var(--r);padding:18px;font-size:16px}
 .pack b{color:var(--xmas)}
 
@@ -480,7 +482,7 @@ footer .disc{margin-top:32px;padding-top:20px;border-top:1px solid #ffffff22;fon
         <h1 style="margin-top:12px"><span>Il benessere comincia quando qualcuno ti </span><em><span>ascolta</span></em><span> davvero.</span></h1>
         <p class="lead">Riflessologia plantare, massaggi, linfodrenaggio e consulenze naturopatiche. Ti aspetto in due studi a Roma.</p>
         <div class="cta-row">
-          <a class="btn btn-main" href="#trattamenti">
+          <a class="btn btn-main" href="prenota/">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
             Prenota un trattamento</a>
           <a class="btn btn-ghost" href="#buoni">
@@ -681,6 +683,7 @@ footer .disc{margin-top:32px;padding-top:20px;border-top:1px solid #ffffff22;fon
         </div>
       </div>
 
+      <button type="button" class="btn btn-main gift-open" id="gift-open">Crea il tuo buono →</button>
       <figure class="pack pack-photo" style="margin-top:24px" id="pack">
             <div class="pack-grid">
               <div class="pack-music"><img src="img/confezione-1.jpg" alt="Scatola di Natale aperta con il buono, tisane biologiche e cioccolatini: quando si apre suona una musica di Natale" loading="lazy" decoding="async" width="864" height="1080"><span class="music-tag"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M9 18.5a2.5 2.5 0 1 1-2-2.45V5l11-2v12.5a2.5 2.5 0 1 1-2-2.45V7.3L9 8.6z"/></svg>Suona!</span></div>
@@ -866,7 +869,7 @@ footer .disc{margin-top:32px;padding-top:20px;border-top:1px solid #ffffff22;fon
   <a href="#studi" data-sec="studi-btn"><span class="ic"><svg class="main" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>Studi</a>
   <a href="#buoni" data-sec="buoni"><span class="ic"><svg class="main" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 9v12M3 13h18M12 9c-2-4-6-4-6-1.5S10 9 12 9zm0 0c2-4 6-4 6-1.5S14 9 12 9z"/></svg><svg class="spark s1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><svg class="spark s2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><svg class="spark s3" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg></span>Buoni</a>
   <a href="#faq" data-sec="faq-btn"><span class="ic"><svg class="main" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6V14"/><circle cx="12" cy="17.3" r=".6" fill="currentColor"/></svg></span>Domande</a>
-  <a href="#prenota" data-sec="prenota" class="prenota"><span class="ic"><svg class="main" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span>Prenota</a>
+  <a href="prenota/" data-sec="prenota" class="prenota"><span class="ic"><svg class="main" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span>Prenota</a>
 </nav>
 <div class="toast" id="toast" role="status"></div>
 
@@ -1236,6 +1239,7 @@ $("#gift-form").addEventListener("input", updateGift);
 $("#gift-form").addEventListener("change", updateGift);
 $("#gift-form").addEventListener("submit", e=>e.preventDefault());
 function goStep(n){
+  $("#buoni").classList.remove("gift-closed");
   $$("#gift-form .wstep").forEach(s=>s.classList.toggle("hidden", s.dataset.step!==String(n)));
   $("#wiz-count").textContent = "Passo " + n + " di 4";
   $$(".wiz-dots i").forEach((d,i)=>d.classList.toggle("on", i<n));
@@ -1298,6 +1302,12 @@ updateGift(); updateBook();
 /* Striscia di Natale: dal 1 novembre al 6 gennaio (come la promo) */
 (function(){
   const d=new Date(), m=d.getMonth(), g=d.getDate();
+  const xmas = OCC_TABS[0][2](d);
+  if(!xmas) $("#pack").hidden=true;
+  if(!promoOn()){ $("#buoni").classList.add("gift-closed"); $("#gift-open").addEventListener("click",()=>{ $("#buoni").classList.remove("gift-closed"); $("#gift-form").scrollIntoView({behavior:"smooth",block:"start"}); }); }
+  if(m===10 || (m===11 && g<=23)){
+    $("#promo-text").insertAdjacentHTML("beforeend",'<br><span style="display:inline-block;margin-top:8px">🎁 Vuoi la confezione per Natale? <b>Ordina il buono entro il 23 dicembre.</b></span>');
+  }
   if(promoOn()){
     const s=$("#xmas-strip"); s.classList.remove("hidden");
     s.addEventListener("click",()=>{ const t=document.querySelector('#occ-tabs [data-occ="natale"]'); if(t) t.click(); goStep(1); });
