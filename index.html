@@ -703,8 +703,9 @@ footer .disc{margin-top:32px;padding-top:20px;border-top:1px solid #ffffff22;fon
         <div class="book cal">
           <span class="badge">Il più veloce</span>
           <h3 style="font-size:30px">Scegli tu giorno e orario</h3>
-          <p>Vedi subito gli orari liberi e prenoti in un minuto. Ti arriva una conferma via email.</p>
-          <p style="font-weight:600">In quale studio vuoi venire?</p>
+          <p>Vedi insieme gli orari liberi di <b>tutti e due gli studi</b> e prenoti in un minuto. Ti arriva una conferma via email.</p>
+          <a class="btn btn-main" href="prenota/" style="width:100%">Vedi gli orari liberi</a>
+          <p style="font-weight:600;margin-top:18px">Oppure apri il calendario di uno studio:</p>
           <div class="cal-btns" id="cal-btns"></div>
         </div>
         <details class="book book-wa">
@@ -764,8 +765,7 @@ footer .disc{margin-top:32px;padding-top:20px;border-top:1px solid #ffffff22;fon
           </details>
           <p class="good" style="margin-top:12px">Prima di iniziare ne parliamo con calma, e ti chiedo di confrontarti anche con il tuo ginecologo o la tua ostetrica.</p>
           <div class="preg-book">
-            <a class="btn btn-main" id="preg-cal-0" href="https://cal.com/ireneargenio-osteonatura/riflessologia-plantare-in-gravidanza" target="_blank" rel="noopener">Prenota a Osteonatura</a>
-            <a class="btn btn-main" id="preg-cal-1" href="https://cal.com/ireneargenio-eaglestudio/riflessologia-plantare-in-gravidanza" target="_blank" rel="noopener">Prenota a Eagles Studio</a>
+            <a class="btn btn-main" href="prenota/?t=grav">Vedi gli orari liberi</a>
             <a class="btn btn-ghost" href="#buoni" id="preg-gift">Regalalo con un buono</a>
           </div>
           <a class="preg-wa" href="https://wa.me/393928938682?text=Ciao%20Irene!%20Vorrei%20informazioni%20su%20riflessologia%20e%20massaggio%20in%20gravidanza%20%F0%9F%A4%B0" target="_blank" rel="noopener">Hai domande? Scrivimi su WhatsApp</a>
@@ -955,6 +955,7 @@ const fill = (sel, items) => { $(sel).innerHTML = items.map(([v,l])=>`<option va
 
 /* PREZZI: si cambiano solo qui */
 const PRICES = {"o-grav":55,"e-grav":65,"o-rifl":55,"o-sved":60,"o-linfo":60,"o-nat":60,"e-bali":65,"e-chakra":70,"e-viso":60,"e-legg":70,"o-sved90":85};
+const BOOK_T = {"o-rifl":"rifl","e-bali":"rifl","o-sved":"mass","e-chakra":"mass","o-linfo":"linfo","e-legg":"linfo","e-viso":"viso","o-nat":"nat"};
 const DUR = {"e-viso":"50 min","o-sved":"60 min (90 min: 85 €)"};
 const ALL = {}; TREATMENTS.forEach((list,si)=>list.forEach(t=>ALL[t[0]]={si,name:t[1],price:PRICES[t[0]]}));
 const esc = s => s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -977,7 +978,7 @@ function renderCards(){
       <p class="price">${PRICES[id]} €</p>
       <p class="short">${short}</p>
       <div class="card-actions">
-        <a class="cta" href="${CONFIG.calLinks[curStudio]}" target="_blank" rel="noopener">Prenota</a>
+        <a class="cta" href="prenota/?t=${BOOK_T[id]}">Prenota</a>
         <details class="more"><summary>Leggi di più</summary><p class="short-m">${short}</p><p>${more}</p>${good?`<p class="good">${good}</p>`:""}<a class="cta-alt" href="#prenota" data-book="${id}">Preferisci scrivermi su WhatsApp?</a></details>
       </div>
     </article>`).join("");
@@ -1001,7 +1002,7 @@ function chooseStudio(i, from){
   if(i!==curStudio){ curStudio=i; renderCards(); renderStudioInfo(); }
   if(from!=="gift" && !giftTouched && typeof setGiftStudio==="function") setGiftStudio(i);
   if(from!=="book" && !bookTouched){ $("#b-studio").value=String(i); fillBookTratt(); if(typeof updateBook==="function") updateBook(); }
-  $$("#cal-btns a").forEach((a,k)=>{ a.classList.toggle("btn-main", k===i); a.classList.toggle("btn-ghost", k!==i); });
+  /* il pulsante principale ora è il calendario unico */
   try{ localStorage.setItem("studio", String(i)); }catch(e){}
 }
 $("#b-studio").addEventListener("change", ()=>{ bookTouched=true; chooseStudio(+$("#b-studio").value, "book"); });
