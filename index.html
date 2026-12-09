@@ -954,7 +954,8 @@ const toast = msg => { const t=$("#toast"); t.textContent=msg; t.classList.add("
 const fill = (sel, items) => { $(sel).innerHTML = items.map(([v,l])=>`<option value="${v}">${l}</option>`).join(""); };
 
 /* PREZZI: si cambiano solo qui */
-const PRICES = {"o-grav":55,"e-grav":65,"o-rifl":55,"o-sved":60,"o-linfo":60,"o-nat":60,"e-bali":65,"e-chakra":70,"e-viso":60,"e-legg":70};
+const PRICES = {"o-grav":55,"e-grav":65,"o-rifl":55,"o-sved":60,"o-linfo":60,"o-nat":60,"e-bali":65,"e-chakra":70,"e-viso":60,"e-legg":70,"o-sved90":85};
+const DUR = {"e-viso":"50 min","o-sved":"60 min (90 min: 85 €)"};
 const ALL = {}; TREATMENTS.forEach((list,si)=>list.forEach(t=>ALL[t[0]]={si,name:t[1],price:PRICES[t[0]]}));
 const esc = s => s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const studioOpts = CONFIG.studios.map((s,i)=>[String(i),s]);
@@ -972,7 +973,7 @@ function renderCards(){
   $("#cards").innerHTML = TREATMENTS[curStudio].filter(t=>!t[0].endsWith("-grav")).map(([id,name,meta,short,more,good])=>`
     <article class="card${id==="o-nat"?" highlight":""}" id="t-${id}">
       <h3>${name}</h3>
-            <p class="dur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>60 min · ${id==="o-nat" ? "scheda personalizzata inclusa" : "mini consulenza inclusa"}</p>
+            <p class="dur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${DUR[id]||"60 min"} · ${id==="o-nat" ? "scheda personalizzata inclusa" : "mini consulenza inclusa"}</p>
       <p class="price">${PRICES[id]} €</p>
       <p class="short">${short}</p>
       <div class="card-actions">
