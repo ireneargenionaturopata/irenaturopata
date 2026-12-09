@@ -446,6 +446,14 @@ footer .disc{margin-top:32px;padding-top:20px;border-top:1px solid #ffffff22;fon
 .pack-photo figcaption{padding:0 4px 4px;line-height:1.5}
 @media (min-width:761px){.pack-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .pack-music{position:relative}.music-tag{position:absolute;left:8px;top:8px;display:inline-flex;align-items:center;gap:5px;background:rgba(255,250,244,.95);color:#8E2F3C;font-weight:700;font-size:12.5px;line-height:1.15;padding:6px 10px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+@media (max-width:760px){
+  .more summary{min-height:44px;display:flex;align-items:center}
+  #studio-info a{display:inline-flex;align-items:center;min-height:44px}
+  .legal summary{min-height:44px;display:flex;align-items:center}
+  header .brand{min-height:44px;display:inline-flex;align-items:center}
+}
+.also{display:inline-block;margin-top:2px;font-size:14.5px;color:var(--muted);text-decoration:none;padding:8px 0}
+.also b{color:var(--leaf);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"HealthAndBeautyBusiness","name":"Irene Argenio Naturopata","telephone":"+393928938682","email":"argenioirene@gmail.com","vatID":"IT17500241009","priceRange":"55–70 €",
@@ -477,7 +485,7 @@ footer .disc{margin-top:32px;padding-top:20px;border-top:1px solid #ffffff22;fon
   <section class="hero wash">
     <div class="wrap hero-grid">
       <div>
-        <div class="hello"><img src="img/irene.jpg" alt="Irene Argenio"><p><span class="eyebrow">Ciao, sono Irene</span><br><span class="hint">Naturopata a Roma</span></p></div>
+        <div class="hello"><img src="img/irene.webp" alt="Irene Argenio"><p><span class="eyebrow">Ciao, sono Irene</span><br><span class="hint">Naturopata a Roma</span></p></div>
         <p class="eyebrow desk">Naturopata a Roma</p>
         <h1 style="margin-top:12px"><span>Il benessere comincia quando qualcuno ti </span><em><span>ascolta</span></em><span> davvero.</span></h1>
         <p class="lead">Riflessologia plantare, massaggi, linfodrenaggio e consulenze naturopatiche. Ti aspetto in due studi a Roma.</p>
@@ -491,7 +499,7 @@ footer .disc{margin-top:32px;padding-top:20px;border-top:1px solid #ffffff22;fon
         </div>
       </div>
       <div class="portrait">
-        <img class="photo" src="img/irene.jpg" alt="Irene Argenio sorridente nel suo studio">
+        <img class="photo" src="img/irene.webp" alt="Irene Argenio sorridente nel suo studio">
         <div class="tag" style="z-index:3">Ciao, sono Irene</div>
       </div>
     </div>
@@ -511,7 +519,7 @@ footer .disc{margin-top:32px;padding-top:20px;border-top:1px solid #ffffff22;fon
         <a class="btn btn-ghost insta" href="https://www.instagram.com/irenaturopata/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Seguimi su Instagram · @irenaturopata</a>
       </div>
       <div class="facts">
-        <img class="about-img" loading="lazy" decoding="async" src="img/irene-eagles.jpg" alt="Irene durante un trattamento di riflessologia plantare" style="aspect-ratio:1/1;object-position:center 30%">
+        <img class="about-img" loading="lazy" decoding="async" src="img/irene-eagles.webp" alt="Irene durante un trattamento di riflessologia plantare" style="aspect-ratio:1/1;object-position:center 30%">
       </div>
     </div>
   </section>
@@ -527,10 +535,10 @@ footer .disc{margin-top:32px;padding-top:20px;border-top:1px solid #ffffff22;fon
       <div class="cards" id="cards"></div>
       <a class="preg-teaser" href="#gravidanza"><img class="preg-art sm" src="img/gravidanza.svg" alt="" aria-hidden="true"><span><b>Gravidanza: riflessologia e massaggio</b><br><span class="hint">Dal 4° mese · in tutti e due gli studi</span></span><span class="go">Scopri →</span></a>
       <div class="gallery" aria-label="Foto dallo studio">
-        <img loading="lazy" decoding="async" src="img/studio1.jpg" alt="Riflessologia plantare in studio">
-        <img loading="lazy" decoding="async" src="img/oli.jpg" alt="Una goccia di olio essenziale cade da una pipetta">
-        <img loading="lazy" decoding="async" src="img/svedese.jpg" alt="Irene durante un massaggio rilassante" style="object-position:center 20%">
-        <img loading="lazy" decoding="async" src="img/studio2.jpg" alt="Irene al lavoro sul lettino">
+        <img loading="lazy" decoding="async" src="img/studio1.webp" alt="Riflessologia plantare in studio">
+        <img loading="lazy" decoding="async" src="img/oli.webp" alt="Una goccia di olio essenziale cade da una pipetta">
+        <img loading="lazy" decoding="async" src="img/svedese.webp" alt="Irene durante un massaggio rilassante" style="object-position:center 20%">
+        <img loading="lazy" decoding="async" src="img/studio2.webp" alt="Irene al lavoro sul lettino">
       </div>
     </div>
   </section>
@@ -686,10 +694,10 @@ footer .disc{margin-top:32px;padding-top:20px;border-top:1px solid #ffffff22;fon
       <button type="button" class="btn btn-main gift-open" id="gift-open">Crea il tuo buono →</button>
       <figure class="pack pack-photo" style="margin-top:24px" id="pack">
             <div class="pack-grid">
-              <div class="pack-music"><img src="img/confezione-1.jpg" alt="Scatola di Natale aperta con il buono, tisane biologiche e cioccolatini: quando si apre suona una musica di Natale" loading="lazy" decoding="async" width="864" height="1080"><span class="music-tag"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M9 18.5a2.5 2.5 0 1 1-2-2.45V5l11-2v12.5a2.5 2.5 0 1 1-2-2.45V7.3L9 8.6z"/></svg>Suona!</span></div>
-              <img src="img/confezione-2.jpg" alt="Scatoline verdi con il fiocco, con il buono, tisane e cioccolatini" loading="lazy" decoding="async" width="864" height="1080">
-              <img src="img/confezione-3.jpg" alt="Scatoline rosse Merry Xmas con il buono, tisane e cioccolatini" loading="lazy" decoding="async" width="864" height="1080">
-              <img src="img/confezione-4.jpg" alt="Barattolo con il buono e sacchetti regalo natalizi" loading="lazy" decoding="async" width="864" height="1080">
+              <div class="pack-music"><img src="img/confezione-1.webp" alt="Scatola di Natale aperta con il buono, tisane biologiche e cioccolatini: quando si apre suona una musica di Natale" loading="lazy" decoding="async" width="864" height="1080"><span class="music-tag"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M9 18.5a2.5 2.5 0 1 1-2-2.45V5l11-2v12.5a2.5 2.5 0 1 1-2-2.45V7.3L9 8.6z"/></svg>Suona!</span></div>
+              <img src="img/confezione-2.webp" alt="Scatoline verdi con il fiocco, con il buono, tisane e cioccolatini" loading="lazy" decoding="async" width="864" height="1080">
+              <img src="img/confezione-3.webp" alt="Scatoline rosse Merry Xmas con il buono, tisane e cioccolatini" loading="lazy" decoding="async" width="864" height="1080">
+              <img src="img/confezione-4.webp" alt="Barattolo con il buono e sacchetti regalo natalizi" loading="lazy" decoding="async" width="864" height="1080">
             </div>
             <figcaption><b>Le confezioni di Natale 2026.</b> Se ritiri il buono in studio, la confezione la scegli tu: dentro trovi anche tisane biologiche e qualche cioccolatino.</figcaption>
           </figure>
@@ -959,6 +967,7 @@ const fill = (sel, items) => { $(sel).innerHTML = items.map(([v,l])=>`<option va
 /* PREZZI: si cambiano solo qui */
 const PRICES = {"o-grav":55,"e-grav":65,"o-rifl":55,"o-sved":60,"o-linfo":60,"o-nat":60,"e-bali":65,"e-chakra":70,"e-viso":60,"e-legg":70,"o-sved90":85};
 const BOOK_T = {"o-rifl":"rifl","e-bali":"rifl","o-sved":"mass","e-chakra":"mass","o-linfo":"linfo","e-legg":"linfo","e-viso":"viso","o-nat":"nat"};
+const ALSO = {"o-rifl":["Eagles Studio","con Rituale Balinese","rifl"],"o-linfo":["Eagles Studio","Rituale Leggerezza","linfo"],"e-bali":["Osteonatura","","rifl"],"e-legg":["Osteonatura","","linfo"]};
 const DUR = {"e-viso":"50 min","o-sved":"60 min (90 min: 85 €)"};
 const ALL = {}; TREATMENTS.forEach((list,si)=>list.forEach(t=>ALL[t[0]]={si,name:t[1],price:PRICES[t[0]]}));
 const esc = s => s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -979,7 +988,7 @@ function renderCards(){
       <h3>${name}</h3>
             <p class="dur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${DUR[id]||"60 min"} · ${id==="o-nat" ? "scheda personalizzata inclusa" : "mini consulenza inclusa"}</p>
       <p class="price">${PRICES[id]} €</p>
-      <p class="short">${short}</p>
+      <p class="short">${short}</p>${ALSO[id]?`<a class="also" href="prenota/?t=${ALSO[id][2]}">Anche a <b>${ALSO[id][0]}</b>${ALSO[id][1]?" · "+ALSO[id][1]:""} →</a>`:""}
       <div class="card-actions">
         <a class="cta" href="prenota/?t=${BOOK_T[id]}">Prenota</a>
         <details class="more"><summary>Leggi di più</summary><p class="short-m">${short}</p><p>${more}</p>${good?`<p class="good">${good}</p>`:""}<a class="cta-alt" href="#prenota" data-book="${id}">Preferisci scrivermi su WhatsApp?</a></details>
