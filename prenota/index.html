@@ -120,6 +120,7 @@ const TR=[
 const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,"0");
 const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const fHr=new Intl.DateTimeFormat("en-GB",{hour:"2-digit",hourCycle:"h23",timeZone:"Europe/Rome"});
 const cache={};let shown=7,cur=null;
 async function slots(k,slug){
   const now=new Date(),end=new Date(now.getTime()+21*864e5);
@@ -127,7 +128,7 @@ async function slots(k,slug){
   const r=await fetch("https://api.cal.com/v2/slots?"+p,{headers:{"cal-api-version":"2024-09-04"}});
   if(!r.ok)throw new Error(r.status);
   const j=await r.json();const out=[];
-  for(const d in (j.data||{}))for(const s of j.data[d])out.push({k,slug,t:new Date(s.start)});
+  for(const d in (j.data||{}))for(const s of j.data[d]){const t=new Date(s.start),hr=+fHr.format(t);if(hr>=8&&hr<22)out.push({k,slug,t})}
   return out;
 }
 function link(s){
