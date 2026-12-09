@@ -40,7 +40,27 @@ h1{font-family:"Young Serif",Georgia,serif;font-weight:400;font-size:clamp(32px,
 .wa b{color:var(--leaf)}
 .notes{margin:24px 0 0;padding:0;list-style:none;color:var(--muted);font-size:15px}
 .notes li{padding:6px 0;border-top:1px solid var(--edge)}
-a:focus-visible{outline:3px solid var(--plum);outline-offset:3px}
+.cal{background:#fff;border:1.5px solid var(--edge);border-radius:22px;padding:20px 18px 18px;margin-bottom:26px}
+.cal h2{font-family:"Young Serif",Georgia,serif;font-weight:400;font-size:24px;color:var(--leaf);margin:0 0 4px}
+.cal .sub{margin:0 0 14px;color:var(--muted);font-size:15px}
+.tr{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.tr button{font:600 15px "Figtree",sans-serif;border:1.5px solid var(--edge);background:var(--paper);color:var(--ink);border-radius:999px;padding:9px 14px;cursor:pointer}
+.tr button[aria-pressed="true"]{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14.5px;color:var(--muted);margin:0 0 12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.d-o{background:var(--sage)}.d-e{background:#E2CCE8}
+.day{padding:12px 0;border-top:1px solid var(--edge)}
+.day h3{margin:0 0 8px;font-size:16px;font-weight:700;color:var(--leaf);text-transform:capitalize}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slot{display:inline-flex;flex-direction:column;align-items:center;min-width:86px;padding:7px 10px;border-radius:14px;text-decoration:none;color:#1F2E1D;font-weight:700;font-size:16px;line-height:1.15}
+.slot small{font-weight:500;font-size:12.5px}
+.slot.o{background:var(--sage)}.slot.e{background:#E2CCE8;color:#3D2546}
+.slot:hover{filter:brightness(.95)}
+.more{margin-top:12px;width:100%;min-height:46px;border-radius:999px;border:1.5px solid var(--edge);background:var(--paper);font:600 15.5px "Figtree",sans-serif;color:var(--leaf);cursor:pointer}
+.msg{color:var(--muted);font-size:15px;margin:8px 0 0}
+.or{font-family:"Caveat",cursive;font-weight:700;font-size:22px;color:var(--plum);margin:0 0 10px;text-align:center}
+a:focus-visible,button:focus-visible{outline:3px solid var(--plum);outline-offset:3px}
 </style>
 </head>
 <body>
@@ -51,7 +71,17 @@ a:focus-visible{outline:3px solid var(--plum);outline-offset:3px}
   </div>
 
   <h1>Prenota il tuo trattamento</h1>
-  <p class="lead">Ricevo in due studi a Roma. Scegli quello più comodo per te e vedi subito i giorni e gli orari liberi.</p>
+  <p class="lead">Ricevo in due studi a Roma. Qui sotto vedi gli orari liberi di <b>tutti e due</b>: scegli il trattamento e tocca l'orario che preferisci.</p>
+
+  <section class="cal" aria-labelledby="cal-t">
+    <h2 id="cal-t">Orari liberi</h2>
+    <p class="sub">Prossime tre settimane · tocca un orario per prenotarlo</p>
+    <div class="tr" id="tr" role="group" aria-label="Trattamento"></div>
+    <div class="legend" id="legend"></div>
+    <div id="days" aria-live="polite"><p class="msg">Carico gli orari…</p></div>
+  </section>
+
+  <p class="or">oppure apri il calendario di uno studio</p>
 
   <section class="studio" aria-labelledby="s1">
     <h2 id="s1">Osteonatura</h2>
@@ -76,5 +106,65 @@ a:focus-visible{outline:3px solid var(--plum);outline-offset:3px}
     <li>Per disdire o spostare, avvisami almeno 24 ore prima.</li>
   </ul>
 </main>
+<script>
+const ST={o:{user:"ireneargenio-osteonatura",name:"Osteonatura"},e:{user:"ireneargenio-eaglestudio",name:"Eagles Studio"}};
+const TR=[
+ {id:"rifl",label:"Riflessologia plantare",ev:{o:{slug:"riflessologia-plantare",price:55},e:{slug:"riflessologia-plantare",price:65,name:"con Rituale Balinese"}}},
+ {id:"grav",label:"In gravidanza",ev:{o:{slug:"riflessologia-plantare-in-gravidanza",price:55},e:{slug:"riflessologia-plantare-in-gravidanza",price:65}}},
+ {id:"mass",label:"Massaggio",ev:{o:{slug:"massaggio-rilassante-svedese",price:60,name:"Svedese"},e:{slug:"chakra-balance-massage",price:70,name:"Chakra Balance"}}},
+ {id:"linfo",label:"Linfodrenaggio",ev:{o:{slug:"massaggio-linfrodrenante-manuale",price:60},e:{slug:"linfodrenaggio-manuale-leggerezza",price:70,name:"Rituale Leggerezza"}}},
+ {id:"viso",label:"Rituale Viso",ev:{e:{slug:"rituale-viso",price:60}}},
+ {id:"nat",label:"Consulenza naturopatica",ev:{o:{slug:"1-consulenza-naturopatia",price:60}}}
+];
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const cache={};let shown=7,cur=null;
+async function slots(k,slug){
+  const now=new Date(),end=new Date(now.getTime()+21*864e5);
+  const p=new URLSearchParams({username:ST[k].user,eventTypeSlug:slug,start:ymd(now),end:ymd(end),timeZone:"Europe/Rome"});
+  const r=await fetch("https://api.cal.com/v2/slots?"+p,{headers:{"cal-api-version":"2024-09-04"}});
+  if(!r.ok)throw new Error(r.status);
+  const j=await r.json();const out=[];
+  for(const d in (j.data||{}))for(const s of j.data[d])out.push({k,slug,t:new Date(s.start)});
+  return out;
+}
+function link(s){
+  const d=ymd(s.t);
+  return "https://cal.com/"+ST[s.k].user+"/"+s.slug+"?date="+d+"&month="+d.slice(0,7)+"&slot="+encodeURIComponent(s.t.toISOString());
+}
+const fDay=new Intl.DateTimeFormat("it-IT",{weekday:"long",day:"numeric",month:"long",timeZone:"Europe/Rome"});
+const fH=new Intl.DateTimeFormat("it-IT",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Rome"});
+const fK=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Rome"});
+function draw(list){
+  const box=$("days");
+  if(!list.length){box.innerHTML='<p class="msg">Nelle prossime tre settimane non ci sono orari liberi per questo trattamento. Scrivimi su WhatsApp qui sotto e troviamo un momento.</p>';return}
+  const g={};for(const s of list){const k=fK.format(s.t);(g[k]=g[k]||[]).push(s)}
+  const keys=Object.keys(g).sort();
+  box.innerHTML=keys.slice(0,shown).map(k=>'<div class="day"><h3>'+fDay.format(g[k][0].t)+'</h3><div class="slots">'+
+    g[k].map(s=>'<a class="slot '+s.k+'" href="'+link(s)+'">'+fH.format(s.t)+'<small>'+(s.k=="o"?"Osteonatura":"Eagles")+'</small></a>').join("")+'</div></div>').join("")+
+    (keys.length>shown?'<button class="more" id="more">Mostra altri giorni</button>':"");
+  if(keys.length>shown)$("more").onclick=()=>{shown+=7;draw(list)};
+}
+async function pick(t){
+  cur=t.id;shown=7;
+  document.querySelectorAll(".tr button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id==t.id));
+  $("legend").innerHTML=Object.entries(t.ev).map(([k,e])=>'<span><i class="dot d-'+k+'"></i>'+ST[k].name+(e.name?" · "+e.name:"")+" · "+e.price+" €</span>").join("");
+  $("days").innerHTML='<p class="msg">Carico gli orari…</p>';
+  try{
+    const key=t.id;
+    if(!cache[key])cache[key]=Promise.all(Object.entries(t.ev).map(([k,e])=>slots(k,e.slug))).then(a=>a.flat().sort((x,y)=>x.t-y.t));
+    const list=await cache[key];
+    if(cur==t.id)draw(list);
+  }catch(err){
+    delete cache[t.id];
+    if(cur==t.id)$("days").innerHTML='<p class="msg">Non riesco a caricare gli orari in questo momento. Usa i pulsanti qui sotto per aprire il calendario di uno studio, oppure scrivimi su WhatsApp.</p>';
+  }
+}
+$("tr").innerHTML=TR.map(t=>'<button type="button" data-id="'+t.id+'" aria-pressed="false">'+t.label+'</button>').join("");
+document.querySelectorAll(".tr button").forEach(b=>b.onclick=()=>pick(TR.find(t=>t.id==b.dataset.id)));
+const q=new URLSearchParams(location.search).get("t");
+pick(TR.find(t=>t.id==q)||TR[0]);
+</script>
 </body>
 </html>
