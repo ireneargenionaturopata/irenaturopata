@@ -454,6 +454,7 @@ footer .disc{margin-top:32px;padding-top:20px;border-top:1px solid #ffffff22;fon
 }
 .also{display:inline-block;margin-top:2px;font-size:14.5px;color:var(--muted);text-decoration:none;padding:8px 0}
 .also b{color:var(--leaf);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+section[id]{scroll-margin-top:72px}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"HealthAndBeautyBusiness","name":"Irene Argenio Naturopata","telephone":"+393928938682","email":"argenioirene@gmail.com","vatID":"IT17500241009","priceRange":"55–70 €",
@@ -1335,6 +1336,14 @@ updateGift(); updateBook();
   window.addEventListener("scroll",mark,{passive:true}); document.addEventListener("popchange",mark); mark();
 })();
 document.querySelector('a[href="#privacy"]').addEventListener("click",()=>{ $("#privacy details").open = true; });
+
+/* link diretti tipo /#buoni: riposiziona dopo che foto e font hanno finito di caricare */
+(function(){
+  const id=location.hash.slice(1); if(!id) return;
+  const go=()=>{const el=document.getElementById(id); if(el) el.scrollIntoView({block:"start"});};
+  if(document.readyState==="complete") setTimeout(go,50); else window.addEventListener("load",()=>setTimeout(go,50));
+  if(document.fonts) document.fonts.ready.then(()=>setTimeout(go,30));
+})();
 </script>
 </body>
 </html>
