@@ -205,7 +205,7 @@ form{display:grid;gap:18px}
 .field{display:grid;gap:6px}
 .field label,.field legend{font-weight:600;font-size:17px}
 .hint{font-size:15px;color:var(--muted)}
-input[type=text],select,textarea{width:100%;min-height:54px;padding:12px 16px;border:2px solid #E2D2DE;border-radius:12px;font:400 18px var(--body);color:var(--ink);background:#fff}
+input[type=text],input[type=email],select,textarea{width:100%;min-height:54px;padding:12px 16px;border:2px solid #E2D2DE;border-radius:12px;font:400 18px var(--body);color:var(--ink);background:#fff}
 textarea{min-height:96px;resize:vertical}
 input:focus,select:focus,textarea:focus{border-color:var(--leaf);outline:none;box-shadow:0 0 0 4px #5E806326}
 fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
@@ -602,15 +602,14 @@ section[id]{scroll-margin-top:72px}
 
       <div class="gift-grid">
         <form id="gift-form" novalidate>
-          <div class="wiz-head"><span id="wiz-count">Passo 1 di 4</span><div class="wiz-dots"><i class="on"></i><i></i><i></i><i></i></div></div>
+          <div class="wiz-head"><span id="wiz-count">Passo 1 di 3</span><div class="wiz-dots"><i class="on"></i><i></i><i></i></div></div>
           <div class="wstep" data-step="1">
           <h3 class="step-title">Cosa vuoi regalare?</h3>
           <div class="kind-cards" role="radiogroup" aria-label="Cosa vuoi regalare">
-            <label class="kind-card"><input type="radio" name="kind" value="tratt" checked><span class="kc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20c-1-9 5-15 15-16 0 10-6 16-15 16z"/><path d="M5 20l9-9"/></svg></span><span class="kc-t">Un trattamento</span><span class="kc-s">Scegli tu cosa regalare</span></label>
-            <label class="kind-card"><input type="radio" name="kind" value="valore"><span class="kc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 9v12M3 13h18M12 9c-2-4-6-4-6-1.5S10 9 12 9zm0 0c2-4 6-4 6-1.5S14 9 12 9z"/></svg></span><span class="kc-t">Un buono a valore</span><span class="kc-s">Chi lo riceve sceglie</span></label>
+            <label class="kind-card"><input type="radio" name="kind" value="valore" checked><span class="kc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 9v12M3 13h18M12 9c-2-4-6-4-6-1.5S10 9 12 9zm0 0c2-4 6-4 6-1.5S14 9 12 9z"/></svg></span><span class="kc-t">Un buono a valore</span><span class="kc-s">Chi lo riceve sceglie</span></label><label class="kind-card"><input type="radio" name="kind" value="tratt"><span class="kc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20c-1-9 5-15 15-16 0 10-6 16-15 16z"/><path d="M5 20l9-9"/></svg></span><span class="kc-t">Un trattamento</span><span class="kc-s">Scegli tu cosa regalare</span></label>
           </div>
 
-          <div class="pick" id="f-tratt">
+          <div class="pick hidden" id="f-tratt">
             <p class="pick-lab">In quale studio?</p>
             <div class="seg" id="gift-seg" role="radiogroup" aria-label="Studio"></div>
             <p class="pick-lab">Quale trattamento? <span>puoi sceglierne fino a 3</span></p>
@@ -618,7 +617,7 @@ section[id]{scroll-margin-top:72px}
             <div class="sum" id="tratt-sum" aria-live="polite"></div>
           </div>
 
-          <div class="pick hidden" id="f-valore">
+          <div class="pick" id="f-valore">
             <div class="tiles val-tiles" id="val-tiles"></div>
             <div class="field hidden" id="f-importo">
               <label for="g-amount-other">Quanto vuoi regalare?</label>
@@ -669,11 +668,7 @@ section[id]{scroll-margin-top:72px}
             <label for="g-email">A quale email te lo mando?</label>
             <input type="email" id="g-email" placeholder="nome@esempio.it" autocomplete="email" inputmode="email">
           </div>
-          <div class="wiz-nav"><button type="button" class="btn btn-ghost" data-go="2">← Indietro</button><button type="button" class="btn btn-main" data-go="4">Avanti →</button></div>
-          </div>
-
-          <div class="wstep hidden" data-step="4">
-          <h3 class="step-title">Come preferisci pagare?</h3>
+          <h3 class="step-title" style="margin-top:26px">Come preferisci pagare?</h3>
           <fieldset>
             <legend class="sr">Come preferisci pagare?</legend>
             <div class="choices">
@@ -697,7 +692,7 @@ section[id]{scroll-margin-top:72px}
           <a class="btn btn-ghost hidden" id="gift-paynow" href="#" target="_blank" rel="noopener">Paga subito</a>
           <p class="hint" id="send-hint">Ti rispondo io per confermare e ti mando il buono.</p>
           <p class="hint"><a id="gift-mail" href="#">Preferisci scrivermi per email?</a></p>
-          <div class="wiz-nav"><button type="button" class="btn btn-ghost" data-go="3">← Indietro</button></div>
+          <div class="wiz-nav"><button type="button" class="btn btn-ghost" data-go="2">← Indietro</button></div>
           </div>
         </form>
 
@@ -1199,6 +1194,11 @@ function registerGift(){
   }catch(e){}
 }
 $("#gift-send").addEventListener("click", registerGift);
+$("#gift-paynow").addEventListener("click", e=>{
+  if(val("deliver")==="email" && !/^\S+@\S+\.\S+$/.test($("#g-email").value.trim())){ e.preventDefault(); toast("Scrivi l’email a cui mandare il buono"); $("#g-email").focus(); return; }
+  registerGift();
+  $("#send-hint").textContent = val("deliver")==="email" ? "Grazie! 💚 Appena vedo il pagamento ti mando il buono per email." : "Grazie! 💚 Ora mandami anche il messaggio su WhatsApp, così ti preparo il buono.";
+});
 $("#gift-mail").addEventListener("click", registerGift);
 try{ Promise.all([document.fonts.load("700 100px Caveat"), document.fonts.load("500 90px Caveat"), document.fonts.load("600 28px Figtree"), document.fonts.load("500 28px Figtree")]).then(()=>drawVoucher($("#voucher"))); }catch(e){}
 
@@ -1208,13 +1208,14 @@ function giftAmount(){
   const a = ($("#g-amount-other").value||"").replace(/[^\d]/g,"");
   return a || null;
 }
+function boxOver(){ const d=new Date(); return d.getMonth()===11 && d.getDate()>=24; }
 function updateGift(){
   const kind = val("kind"), deliver = val("deliver");
   $("#f-tratt").classList.toggle("hidden", kind!=="tratt");
   $("#f-valore").classList.toggle("hidden", kind!=="valore");
   $("#f-studio").classList.toggle("hidden", deliver!=="studio");
   $("#deliver-hint").textContent = deliver==="studio"
-    ? (occ==="natale" ? "Ti preparo il buono nella confezione di Natale che preferisci, e lo ritiri quando vuoi." : "Ti preparo il buono nella sua confezione e lo ritiri quando vuoi.")
+    ? (occ==="natale" && !boxOver() ? "Ti preparo il buono nella confezione di Natale che preferisci, e lo ritiri quando vuoi." : "Ti preparo il buono e lo ritiri in studio quando vuoi.")
     : deliver==="email" ? "Appena ricevo il pagamento, il buono ti arriva per email in PDF, pronto da stampare o inoltrare."
     : "Ti mando il buono digitale su WhatsApp, pronto da inoltrare.";
   $("#f-email").classList.toggle("hidden", deliver!=="email");
@@ -1248,7 +1249,15 @@ function updateGift(){
   }
   const pn = $("#gift-paynow");
   pn.classList.toggle("hidden", !payNow);
-  if(payNow){ pn.href = payNow; pn.textContent = (pay==="PayPal" ? "Paga subito " + amount + " € con PayPal" : "Paga subito " + amount + " € con carta"); }
+  if(payNow){ pn.href = payNow; pn.textContent = (pay==="PayPal" ? "Paga " + amount + " € con PayPal" : "Paga " + amount + " € con carta"); }
+  // percorso più corto: email + pagamento online = un solo bottone, senza WhatsApp
+  const direct = !!payNow && deliver==="email";
+  pn.classList.toggle("btn-green", direct); pn.classList.toggle("btn-ghost", !direct);
+  if(direct) $("#pay-hint").textContent = "Paghi in un attimo e il buono ti arriva per email.";
+  const gs=$("#gift-send"); gs.classList.toggle("btn-green", !direct); gs.classList.toggle("btn-ghost", direct);
+  gs.lastChild.textContent = direct ? " Oppure scrivimi su WhatsApp" : (pay==="Bonifico" ? " Ho fatto il bonifico: avvisami su WhatsApp" : " Invia la richiesta su WhatsApp");
+  if(direct) gs.parentNode.insertBefore(pn, gs); else gs.parentNode.insertBefore(gs, pn);
+  $("#send-hint").textContent = direct ? "Il buono ti arriva per email appena ricevo il pagamento." : "Ti rispondo io per confermare e ti mando il buono.";
   $("#pack").classList.toggle("hidden", occ!=="natale");
 
   const to = $("#g-to").value.trim(), from = $("#g-from").value.trim(), msg = $("#g-msg").value.trim();
@@ -1282,7 +1291,7 @@ $("#gift-form").addEventListener("submit", e=>e.preventDefault());
 function goStep(n){
   $("#buoni").classList.remove("gift-closed");
   $$("#gift-form .wstep").forEach(s=>s.classList.toggle("hidden", s.dataset.step!==String(n)));
-  $("#wiz-count").textContent = "Passo " + n + " di 4";
+  $("#wiz-count").textContent = "Passo " + n + " di 3";
   $$(".wiz-dots i").forEach((d,i)=>d.classList.toggle("on", i<n));
   const head = $("#gift-form .wiz-head"), hh = (document.querySelector("header")||{offsetHeight:0}).offsetHeight;
   const top = head.getBoundingClientRect().top + window.scrollY - hh - 16;
@@ -1345,6 +1354,7 @@ updateGift(); updateBook();
   const d=new Date(), m=d.getMonth(), g=d.getDate();
   const xmas = OCC_TABS[0][2](d);
   if(!xmas) $("#pack").hidden=true;
+  if(boxOver()){ const e=document.querySelector('input[name=deliver][value=email]'); if(e){ e.checked=true; updateGift(); } }
   if(!promoOn()){ $("#buoni").classList.add("gift-closed"); $("#gift-open").addEventListener("click",()=>{ $("#buoni").classList.remove("gift-closed"); $("#gift-form").scrollIntoView({behavior:"smooth",block:"start"}); }); }
   if(m===10 || (m===11 && g<=23)){
     $("#promo-text").insertAdjacentHTML("beforeend",'<br><span style="display:inline-block;margin-top:8px">🎁 Vuoi la confezione per Natale? <b>Ordina il buono entro il 23 dicembre.</b></span>');
