@@ -100,7 +100,8 @@ function doPost(e) {
   lock.waitLock(20000);
   try {
     const sh = foglio();
-    const riga = trovaRiga(sh, codice) || primaRigaLibera(sh);
+    const esistente = trovaRiga(sh, codice);
+    const riga = esistente || primaRigaLibera(sh);
 
     // immagine e PDF del buono (il sito li manda già compilati).
     // Se qualcosa va storto con i file, la riga viene scritta lo stesso e l'errore finisce nelle Note.
@@ -143,6 +144,18 @@ function doPost(e) {
     Object.keys(valori).forEach(k => sh.getRange(riga, C[k]).setValue(valori[k]));
     sh.getRange(riga, C['Pagato']).insertCheckboxes();
     impostaStato(sh, riga);
+    // avviso a Irene per ogni nuova richiesta (una sola volta per codice)
+    if (!esistente) {
+      try {
+        MailApp.sendEmail(CONFIG.EMAIL,
+          '🎁 Nuovo buono regalo: ' + (valori['Per'] || 'senza nome') + ' · ' + (valori['Valore €'] ? valori['Valore €'] + ' €' : '') + ' · ' + valori['Pagamento'],
+          'È arrivata una nuova richiesta di buono regalo dal sito.\n\n' +
+          'Codice: ' + codice + '\nPer: ' + valori['Per'] + '\nDa parte di: ' + valori['Da parte di'] +
+          '\nRegalo: ' + valori['Regalo'] + '\nDa pagare: ' + valori['Valore €'] + ' €\nConsegna: ' + valori['Consegna'] +
+          (valori['Email cliente'] ? ' (' + valori['Email cliente'] + ')' : '') + '\nPagamento: ' + valori['Pagamento'] +
+          '\n\nControlla il pagamento (PayPal, SumUp o banca) e poi spunta "Pagato" nel foglio:\n' + sh.getParent().getUrl());
+      } catch (err) {}
+    }
   } finally {
     lock.releaseLock();
   }
