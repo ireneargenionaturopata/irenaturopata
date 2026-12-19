@@ -304,6 +304,14 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
 .voucher.t-mamma{--vacc:#A24F6B}
 .voucher.t-altro{--vacc:#4F7457}
 @media (prefers-reduced-motion: reduce){.voucher{transform:none}}
+.iban-box{margin-top:12px;background:#fff;border:1.5px solid var(--edge);border-radius:18px;padding:14px 16px}
+.ib-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--edge)}
+.ib-row:last-of-type{border-bottom:0}
+.ib-l{flex:none;width:92px;font-size:14px;color:var(--muted)}
+.ib-v{flex:1;font-weight:600;font-size:15.5px;word-break:break-all}
+.ib-v.mono{font-variant-numeric:tabular-nums;letter-spacing:.3px}
+.ib-copy{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--edge);background:var(--paper);font:600 14px "Figtree",sans-serif;color:var(--leaf);cursor:pointer}
+.ib-note{margin:10px 0 0;font-size:14.5px;line-height:1.45;color:var(--muted)}
 .gift-open{display:none;width:100%;margin-top:18px}
 .gift-closed #gift-form{display:none}.gift-closed .gift-grid{grid-template-columns:1fr}.gift-closed .gift-open{display:flex}
 .pack{background:var(--card);border:2px dashed var(--xmas);border-radius:var(--r);padding:18px;font-size:16px}
@@ -675,6 +683,13 @@ section[id]{scroll-margin-top:72px}
               <label class="choice"><input type="radio" name="pay" value="In studio"><span>In studio</span></label>
             </div>
             <p class="hint" id="pay-hint"></p>
+            <div class="iban-box hidden" id="iban-box">
+              <div class="ib-row"><span class="ib-l">Intestatario</span><span class="ib-v" id="ib-name"></span></div>
+              <div class="ib-row"><span class="ib-l">IBAN</span><span class="ib-v mono" id="ib-iban"></span><button type="button" class="ib-copy" data-copy="ib-iban">Copia</button></div>
+              <div class="ib-row"><span class="ib-l">Importo</span><span class="ib-v" id="ib-amount"></span><button type="button" class="ib-copy" data-copy="ib-amount">Copia</button></div>
+              <div class="ib-row"><span class="ib-l">Causale</span><span class="ib-v" id="ib-causale"></span><button type="button" class="ib-copy" data-copy="ib-causale">Copia</button></div>
+              <p class="ib-note">⚡ Con il <b>bonifico istantaneo</b> il buono ti arriva prima. Poi tocca il bottone verde qui sotto e mandami la ricevuta su WhatsApp.</p>
+            </div>
           </fieldset>
           <a class="btn btn-green" id="gift-send" href="#" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
@@ -888,7 +903,7 @@ const CONFIG = {
   whatsapp: "393928938682",   // prefisso 39, senza + e senza spazi
   sumup: "https://pay.sumup.com/b2c/QRF0EYLN",
   paypal: "https://paypal.me/irenearge",
-  iban: "",                // IBAN per il bonifico
+  iban: "IT81B0366901600286589736117", ibanName: "Irene Argenio",
   ibanName: "Irene Argenio",
   voucherEndpoint: "https://script.google.com/macros/s/AKfycbzo_LWkxG6ZPhZ21LbcLF4E_x3q8DtGQUxsFidIRXYB1hlpCaVEy9cdhm1bOMesq7DCxg/exec",   // link dell'App web Google (foglio dei buoni): lo inserisce Claude
   studios: ["Osteonatura", "Eagles Studio"],
@@ -1215,13 +1230,22 @@ function updateGift(){
     $("#wiz-tot").innerHTML = v ? (off ? `<s>${v} €</s> ${v-off} €` : `${v} €`) : "";
   }
   let payHint, payNow = null;
-  if(pay==="Bonifico") payHint = "Ti mando l'IBAN insieme alla conferma.";
+  if(pay==="Bonifico") payHint = CONFIG.iban ? "Ecco i dati per il bonifico:" : "Ti mando l'IBAN insieme alla conferma.";
   else if(pay==="In studio") payHint = "Paghi quando passi in studio, anche con la carta.";
   else if(amount){
     payHint = "Puoi pagare subito con il bottone qui sotto, oppure aspettare la mia conferma.";
     payNow = pay==="PayPal" ? CONFIG.paypal + "/" + amount + "EUR" : CONFIG.sumup;
   } else payHint = "Scrivi l'importo al passo 1 per poter pagare subito.";
   $("#pay-hint").textContent = payHint;
+  const ib = $("#iban-box"), showIb = pay==="Bonifico" && !!CONFIG.iban;
+  ib.classList.toggle("hidden", !showIb);
+  if(showIb){
+    const toN = $("#g-to").value.trim();
+    $("#ib-name").textContent = CONFIG.ibanName;
+    $("#ib-iban").textContent = CONFIG.iban.replace(/(.{4})/g,"$1 ").trim();
+    $("#ib-amount").textContent = amount ? amount + " €" : "—";
+    $("#ib-causale").textContent = "Buono regalo " + GIFT_CODE + (toN ? " per " + toN : "");
+  }
   const pn = $("#gift-paynow");
   pn.classList.toggle("hidden", !payNow);
   if(payNow){ pn.href = payNow; pn.textContent = (pay==="PayPal" ? "Paga subito " + amount + " € con PayPal" : "Paga subito " + amount + " € con carta"); }
@@ -1239,12 +1263,19 @@ function updateGift(){
     from && "Da parte di: " + from,
     msg && "Dedica: " + msg,
     "Consegna: " + (deliver==="studio" ? "ritiro in studio (" + $("#g-studio").selectedOptions[0].textContent + ")" : deliver==="email" ? "per email" + ($("#g-email").value.trim() ? " (" + $("#g-email").value.trim() + ")" : "") : "digitale su WhatsApp"),
-    "Pagamento: " + pay,
+    "Pagamento: " + pay + (pay==="Bonifico" && CONFIG.iban ? " (ti mando la ricevuta)" : ""),
     "Codice buono: " + GIFT_CODE
   ].filter(Boolean);
   setLink($("#gift-send"), waLink(lines.join("\n")), "Numero WhatsApp in arrivo");
   $("#gift-mail").href = "mailto:argenioirene@gmail.com?subject=" + encodeURIComponent("Buono regalo") + "&body=" + encodeURIComponent(lines.join("\n"));
 }
+document.querySelectorAll(".ib-copy").forEach(b=>b.addEventListener("click",()=>{
+  let t=document.getElementById(b.dataset.copy).textContent;
+  if(b.dataset.copy==="ib-iban") t=t.replace(/\s/g,"");
+  if(b.dataset.copy==="ib-amount") t=t.replace(/[^0-9,.]/g,"");
+  const ok=()=>{const o=b.textContent;b.textContent="Copiato ✓";setTimeout(()=>b.textContent=o,1500)};
+  if(navigator.clipboard) navigator.clipboard.writeText(t).then(ok,()=>{}); else ok();
+}));
 $("#gift-form").addEventListener("input", updateGift);
 $("#gift-form").addEventListener("change", updateGift);
 $("#gift-form").addEventListener("submit", e=>e.preventDefault());
