@@ -258,7 +258,7 @@ def pagina(p):
 <p class="nota">{e(p['nota'])}</p>
 <section><h2>Dove e quanto costa</h2><div class="studi">{dove_html}</div>
 <p style="margin-top:16px">Vedi i giorni e gli orari liberi nel <a href="{book}">calendario online</a>, oppure <a href="{wa_link}">scrivimi su WhatsApp</a>. Si può anche <a href="/#buoni">regalare con un buono</a>.</p></section>
-<section><h2>Cosa dice chi è già venuto</h2><div class="recs">{rec_html}</div></section>
+<section><h2>Cosa dice chi è già venuto</h2><p class="z" style="margin:-4px 0 16px;color:var(--muted)"><span class="stars">★★★★★</span> <b style="color:var(--ink)">5,0 su Google</b> · 38 recensioni</p><div class="recs">{rec_html}</div></section>
 <section><h2>Domande frequenti</h2>{faq_html}</section>
 <section><h2>Altri trattamenti</h2><div class="altri">{altri}</div></section>
 </main>
