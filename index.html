@@ -554,7 +554,6 @@ section[id]{scroll-margin-top:72px}
         <h2 style="margin:0 0 22px">Quello che amo di più del mio lavoro è la relazione con te.</h2>
         <p>Mi piace quando arrivi in studio e mi racconti come stai. Insieme proviamo a guardare con occhi diversi quello che senti e quello che ti sta succedendo.</p>
         <p>Sono naturopata, specializzata in erboristeria e riflessologia plantare. Ti accompagno con quello che offre la natura, cioè piante, gemme e oli essenziali, e con le mani, attraverso la riflessologia.</p>
-        <p>E quando il corpo ha bisogno di lasciare andare un po' di tensione, ti propongo anche un linfodrenaggio, un massaggio rilassante o un rituale per il viso.</p>
         <div class="tools">
           <span class="chip">Fitoterapia</span><span class="chip">Gemmoterapia</span><span class="chip">Aromaterapia</span><span class="chip">Erboristeria</span><span class="chip">Riflessologia plantare</span>
         </div>
@@ -572,8 +571,7 @@ section[id]{scroll-margin-top:72px}
     <div class="wrap">
       <p class="eyebrow">I trattamenti</p>
       <h2 style="margin-top:10px">Cosa facciamo insieme</h2>
-      <p class="lead" style="margin-top:14px">Il cuore del mio lavoro sono la riflessologia plantare e la consulenza naturopatica. Ti propongo anche linfodrenaggio, massaggio rilassante e rituale viso, sempre con lo stesso ascolto, per prenderti cura di te anche attraverso il corpo.</p>
-      <p class="hint" style="margin-top:10px">Ogni studio ha i suoi trattamenti: scegli lo studio per vederli.</p>
+      <p class="lead" style="margin-top:14px">Ogni studio ha i suoi trattamenti: scegli lo studio per vederli.</p>
       <div class="tabs" role="tablist" aria-label="Scegli lo studio" id="studio-tabs"></div>
       <p class="studio-info" id="studio-info"></p>
       <div class="cards" id="cards"></div>
@@ -1035,7 +1033,7 @@ let curStudio = 0;
 function renderCards(){
   $("#studio-tabs").innerHTML = CONFIG.studios.map((s,i)=>`<button class="tab" role="tab" type="button" data-si="${i}" aria-selected="${i===curStudio}">${s}</button>`).join("");
   $("#cards").innerHTML = TREATMENTS[curStudio].filter(t=>!t[0].endsWith("-grav")).map(([id,name,meta,short,more,good])=>`
-    <article class="card${id==="o-nat"?" highlight":""}" id="t-${id}">
+    <article class="card${["o-nat","o-rifl","e-bali"].includes(id)?" highlight":""}" id="t-${id}">
       <h3>${name}</h3>
             <p class="dur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${DUR[id]||"60 min"} · ${id==="o-nat" ? "scheda personalizzata inclusa" : "mini consulenza inclusa"}</p>
       <p class="price">${PRICES[id]} €</p>
