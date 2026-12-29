@@ -8,7 +8,7 @@ WA = "393928938682"
 OGGI = datetime.date.today().isoformat()
 
 STUDI = {
-    "eagles": {"nome": "Eagles Studio · Healing Space", "via": "Via Cortina d'Ampezzo, 345", "zona": "Roma nord, zona Cortina d'Ampezzo",
+    "eagles": {"nome": "Eagles Studio · Healing Space", "via": "Viale Cortina d'Ampezzo, 345", "zona": "Roma nord, zona Cortina d'Ampezzo",
                "cal": "https://cal.com/ireneargenio-eaglestudio"},
     "osteo": {"nome": "Osteonatura", "via": "Via Augusto Tebaldi, 61", "zona": "Roma", "cal": "https://cal.com/ireneargenio-osteonatura"},
 }
