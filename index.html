@@ -817,7 +817,7 @@ section[id]{scroll-margin-top:72px}
           <p>Un percorso dolce per accompagnarti nei mesi dell'attesa: un momento di rilassamento e di ascolto, per te e per il tuo corpo che cambia. Puoi scegliere la <b>riflessologia plantare</b> oppure un <b>massaggio dolce</b>, in posizione comoda sul fianco, per alleviare le tensioni di schiena, gambe e piedi. Lo costruiamo insieme, seduta dopo seduta, in base a come ti senti: vieni quando ne senti il bisogno, senza un numero fisso di sedute.</p>
           <ul class="preg-facts">
             <li><b>Dal 4° mese</b> di gravidanza</li>
-            <li><b>60 minuti</b> a seduta, stesso prezzo per riflessologia e massaggio</li>
+            <li><b>60 minuti</b> a seduta, stesso prezzo per riflessologia e massaggio. A Eagles Studio, in più, il tempo per accoglierti con calma</li>
             <li>Tocco delicato e posizione comoda, adatta alla gravidanza</li>
           </ul>
           <details class="more preg-more"><summary>Quando non è indicata</summary>
@@ -968,22 +968,22 @@ const TREATMENTS = [
     ["o-grav","Riflessologia o massaggio in gravidanza","Dal 4° mese","","","",""]
   ],
   [ // Eagles Studio
-    ["e-bali","Rituale Balinese – Riflessologia plantare e gambe","Dai piedi a tutta la gamba",
-     "Un rituale ispirato a Bali che parte dai piedi e si prende cura di tutta la gamba.",
-     "La riflessologia plantare rilassa in profondità. Quando serve, il trattamento sale lungo la gamba fino alla coscia con manovre drenanti, per una sensazione di grande leggerezza. Ogni seduta si adatta a come stai quel giorno.",
-     ""],
-    ["e-legg","Rituale Leggerezza – Linfodrenaggio manuale","Leggerezza che si sente",
-     "Movimenti lenti e ritmici che accompagnano il fluire naturale della linfa.",
-     "Aiuta ad alleviare la sensazione di gonfiore e pesantezza e regala una leggerezza che si sente. Bello anche come percorso, o prima di un evento importante.",
-     "Se hai problemi circolatori o cardiaci o sei in gravidanza, scrivimi prima di prenotare."],
-    ["e-viso","Rituale Viso – Riflessologia e distensione","Un momento tutto per il viso",
-     "Massaggio distensivo e riflessologia facciale, per un viso più disteso e riposato.",
-     "Il massaggio scioglie le tensioni di fronte, mandibola e collo. La riflessologia facciale lavora sui punti riflessi del volto. Ne esci con una sensazione di calma che dura a lungo.",
-     "Ti consiglio di arrivare struccata."],
+    ["e-bali","Riflessologia plantare – Piedi e gambe","Quando la testa continua a correre",
+     "I piedi ci portano ovunque e ricevono poche attenzioni. Qui si comincia da loro, con pressioni lente e oli scelti insieme.",
+     "Per la riflessologia il piede è una piccola mappa di tutta la persona. Io la seguo con le mani, punto dopo punto, con calma. Se ne hai bisogno, continuo sulle gambe con manovre drenanti. Poi una tisana e un piccolo consiglio da portare a casa.",
+     "Se hai ferite, infezioni, gotta o traumi ai piedi, problemi di circolazione o allergie, scrivimi prima di prenotare. In caso di trombosi non lo eseguo. Se aspetti un bambino, scegli il trattamento dedicato."],
+    ["e-legg","Linfodrenaggio aromatico","Quando le gambe si fanno pesanti",
+     "Un tocco così leggero che, la prima volta, può sorprenderti. Movimenti lenti seguono il percorso della linfa.",
+     "Aiuta ad alleviare la sensazione di gonfiore e pesantezza, soprattutto alle gambe. È bello come percorso, o prima di un'occasione speciale. Alla fine una tisana e qualche piccola abitudine utile per i giorni dopo.",
+     "Con trombosi, infezioni in corso, febbre, insufficienza cardiaca o renale non lo eseguo. Se hai un'altra patologia o segui una terapia, scrivimi e sentiamo prima il tuo medico. Se aspetti un bambino, scegli il trattamento dedicato."],
+    ["e-viso","Rituale Viso – Con riflessologia facciale","Quando la giornata ti resta sul viso",
+     "Manovre lente su fronte, mandibola e collo, poi pressioni leggere su punti precisi del volto.",
+     "Fronte, mandibola e collo sono i posti dove la tensione si nasconde meglio. Puoi parlare, stare in silenzio o addormentarti: va bene tutto. Quello che cerchiamo è un viso riposato, che somigli a te quando stai bene. Poi, con calma, una tisana.",
+     "Se puoi, arriva senza trucco. Se hai irritazioni o infezioni della pelle, herpes o allergie, o se hai fatto da poco filler, botulino o interventi al viso, scrivimi prima di prenotare."],
     ["e-chakra","Chakra Balance Massage","Equilibrio e presenza",
-     "Un massaggio pensato su di te, con oli essenziali scelti al momento e tecniche energetiche.",
-     "Lavora sui centri energetici del corpo per aiutarti a sciogliere le tensioni e ritrovare armonia tra corpo e mente. Ogni trattamento è unico, come la persona che lo riceve.",
-     ""],
+     "Un massaggio lento e avvolgente, per quando hai bisogno di sentire più che di pensare.",
+     "Partiamo dai profumi: li annusi e scegliamo insieme gli oli. Poi il massaggio segue il filo dei chakra, i centri dell'energia della tradizione indiana, unito a tecniche energetiche. Alla fine resti ancora un po' sul lettino e, con calma, beviamo una tisana.",
+     "Se hai allergie, asma, epilessia o altri problemi di salute, o se i profumi intensi ti danno fastidio, scrivimi prima. Se aspetti un bambino, scegli il trattamento dedicato."],
     ["e-grav","Riflessologia o massaggio in gravidanza","Dal 4° mese","","","",""]
   ]
 ];
@@ -1021,7 +1021,7 @@ const fill = (sel, items) => { $(sel).innerHTML = items.map(([v,l])=>`<option va
 const PRICES = {"o-grav":55,"e-grav":65,"o-rifl":55,"o-sved":60,"o-linfo":60,"o-nat":60,"e-bali":65,"e-chakra":70,"e-viso":60,"e-legg":70,"o-sved90":85};
 const ACC = new Set(["o-sved","o-linfo","e-chakra","e-viso","e-legg"]);
 const BOOK_T = {"o-rifl":"rifl","e-bali":"rifl","o-sved":"mass","e-chakra":"mass","o-linfo":"linfo","e-legg":"linfo","e-viso":"viso","o-nat":"nat"};
-const ALSO = {"o-rifl":["Eagles Studio","con Rituale Balinese","rifl"],"o-linfo":["Eagles Studio","Rituale Leggerezza","linfo"],"e-bali":["Osteonatura","","rifl"],"e-legg":["Osteonatura","","linfo"]};
+const ALSO = {"o-rifl":["Eagles Studio","piedi e gambe","rifl"],"o-linfo":["Eagles Studio","aromatico","linfo"],"e-bali":["Osteonatura","","rifl"],"e-legg":["Osteonatura","","linfo"]};
 const DUR = {"e-viso":"50 min","o-sved":"60 min (90 min: 85 €)"};
 const ALL = {}; TREATMENTS.forEach((list,si)=>list.forEach(t=>ALL[t[0]]={si,name:t[1],price:PRICES[t[0]]}));
 const esc = s => s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -1040,7 +1040,7 @@ function renderCards(){
   $("#cards").innerHTML = TREATMENTS[curStudio].filter(t=>!t[0].endsWith("-grav")).map(([id,name,meta,short,more,good])=>`
     <article class="card${["o-nat","o-rifl","e-bali"].includes(id)?" highlight":""}" id="t-${id}">
       <h3>${name}</h3>
-            <p class="dur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${DUR[id]||"60 min"} · ${id==="o-nat" ? "scheda personalizzata inclusa" : "mini consulenza inclusa"}</p>
+            <p class="dur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${DUR[id]||"60 min"} · ${id==="o-nat" ? "scheda personalizzata inclusa" : id.startsWith("e-") ? "più il tempo di una tisana" : "mini consulenza inclusa"}</p>
       <p class="price">${PRICES[id]} €</p>
       <p class="short">${short}</p>${ALSO[id]?`<a class="also" href="prenota/?t=${ALSO[id][2]}">Anche a <b>${ALSO[id][0]}</b>${ALSO[id][1]?" · "+ALSO[id][1]:""} →</a>`:""}
       <div class="card-actions">
@@ -1123,7 +1123,7 @@ function trattPrice(){
 }
 function trattLabel(short){
   const ids=selTratts(), count={}; ids.forEach(id=>count[id]=(count[id]||0)+1);
-  return Object.keys(count).map(id=>{ const n=short ? ALL[id].name.split(" – ")[0] : ALL[id].name; return (count[id]>1 ? count[id]+" × " : "") + n; }).join(" + ");
+  return Object.keys(count).map(id=>{ const n=short ? ALL[id].name.split(" – ")[0]+(id==="e-bali"?" (Eagles)":"") : ALL[id].name; return (count[id]>1 ? count[id]+" × " : "") + n; }).join(" + ");
 }
 const valChosen = () => +(val("valtile")||60);
 const esc2 = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -1213,7 +1213,7 @@ function drawVoucher(c){
   if(A.line){ x.fillStyle=A.line.color; for(let px=A.line.x0; px<=A.line.x1; px+=A.line.gap){ x.beginPath(); x.arc(px*s, A.line.y*s, A.line.r*s, 0, Math.PI*2); x.fill(); } }
   x.fillStyle="#2F4A3A"; x.textBaseline="alphabetic";
   const to=$("#g-to").value.trim(), from=$("#g-from").value.trim(), msg=$("#g-msg").value.trim();
-  put(val("kind")==="tratt" ? (selTratts().length ? trattLabel(true) : "") : giftWhat(), A.what, 700, "center");   // sul buono basta il nome principale (es. "Rituale Balinese")
+  put(val("kind")==="tratt" ? (selTratts().length ? trattLabel(true) : "") : giftWhat(), A.what, 700, "center");   // sul buono basta il nome principale (es. "Riflessologia plantare")
   put(to, A.per, 700); put(from, A.da, 700);
   if(msg) put("“"+msg+"”", A.ded, 500);
   if(A.occ){ x.fillStyle=OCC_COLOR[occ]||"#4F7457"; put(OCC[occ].title, A.occ, 700, "center"); }
