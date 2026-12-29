@@ -972,7 +972,7 @@ const TREATMENTS = [
      "I piedi ci portano ovunque e ricevono poche attenzioni. Qui si comincia da loro, con pressioni lente e oli scelti insieme.",
      "Per la riflessologia il piede è una piccola mappa di tutta la persona. Io la seguo con le mani, punto dopo punto, con calma. Se ne hai bisogno, continuo sulle gambe con manovre drenanti. Poi una tisana e un piccolo consiglio da portare a casa.",
      "Se hai ferite, infezioni, gotta o traumi ai piedi, problemi di circolazione o allergie, scrivimi prima di prenotare. In caso di trombosi non lo eseguo. Se aspetti un bambino, scegli il trattamento dedicato."],
-    ["e-legg","Linfodrenaggio aromatico","Quando le gambe si fanno pesanti",
+    ["e-legg","Linfodrenaggio manuale","Quando le gambe si fanno pesanti",
      "Un tocco così leggero che, la prima volta, può sorprenderti. Movimenti lenti seguono il percorso della linfa.",
      "Aiuta ad alleviare la sensazione di gonfiore e pesantezza, soprattutto alle gambe. È bello come percorso, o prima di un'occasione speciale. Alla fine una tisana e qualche piccola abitudine utile per i giorni dopo.",
      "Con trombosi, infezioni in corso, febbre, insufficienza cardiaca o renale non lo eseguo. Se hai un'altra patologia o segui una terapia, scrivimi e sentiamo prima il tuo medico. Se aspetti un bambino, scegli il trattamento dedicato."],
@@ -1021,7 +1021,7 @@ const fill = (sel, items) => { $(sel).innerHTML = items.map(([v,l])=>`<option va
 const PRICES = {"o-grav":55,"e-grav":65,"o-rifl":55,"o-sved":60,"o-linfo":60,"o-nat":60,"e-bali":65,"e-chakra":70,"e-viso":60,"e-legg":70,"o-sved90":85};
 const ACC = new Set(["o-sved","o-linfo","e-chakra","e-viso","e-legg"]);
 const BOOK_T = {"o-rifl":"rifl","e-bali":"rifl","o-sved":"mass","e-chakra":"mass","o-linfo":"linfo","e-legg":"linfo","e-viso":"viso","o-nat":"nat"};
-const ALSO = {"o-rifl":["Eagles Studio","piedi e gambe","rifl"],"o-linfo":["Eagles Studio","aromatico","linfo"],"e-bali":["Osteonatura","","rifl"],"e-legg":["Osteonatura","","linfo"]};
+const ALSO = {"o-rifl":["Eagles Studio","piedi e gambe","rifl"],"o-linfo":["Eagles Studio","","linfo"],"e-bali":["Osteonatura","","rifl"],"e-legg":["Osteonatura","","linfo"]};
 const DUR = {"e-viso":"50 min","o-sved":"60 min (90 min: 85 €)"};
 const ALL = {}; TREATMENTS.forEach((list,si)=>list.forEach(t=>ALL[t[0]]={si,name:t[1],price:PRICES[t[0]]}));
 const esc = s => s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -1123,7 +1123,7 @@ function trattPrice(){
 }
 function trattLabel(short){
   const ids=selTratts(), count={}; ids.forEach(id=>count[id]=(count[id]||0)+1);
-  return Object.keys(count).map(id=>{ const n=short ? ALL[id].name.split(" – ")[0]+(id==="e-bali"?" (Eagles)":"") : ALL[id].name; return (count[id]>1 ? count[id]+" × " : "") + n; }).join(" + ");
+  return Object.keys(count).map(id=>{ const n=short ? ALL[id].name.split(" – ")[0]+((id==="e-bali"||id==="e-legg")?" (Eagles)":"") : ALL[id].name; return (count[id]>1 ? count[id]+" × " : "") + n; }).join(" + ");
 }
 const valChosen = () => +(val("valtile")||60);
 const esc2 = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));

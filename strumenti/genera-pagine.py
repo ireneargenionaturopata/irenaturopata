@@ -96,7 +96,7 @@ PAGINE = [
              "Alla fine ti do qualche consiglio pratico per i giorni successivi."],
   "per": ["chi ha gambe pesanti o gonfie", "chi passa molte ore in piedi o seduta", "chi vuole sentirsi più leggera prima di un evento"],
   "nota": "Se hai problemi circolatori o cardiaci, sei in gravidanza o hai patologie in corso, scrivimi prima di prenotare. Il linfodrenaggio di benessere non sostituisce le cure mediche.",
-  "dove": [("eagles", "Linfodrenaggio aromatico, con oli e tisana (60 min, più l'accoglienza)", 70), ("osteo", "Linfodrenaggio manuale", 60)],
+  "dove": [("eagles", "Linfodrenaggio manuale, con oli e tisana (60 min, più l'accoglienza)", 70), ("osteo", "Linfodrenaggio manuale", 60)],
   "rec": ["monica", "teresa"],
   "faq": [("Il linfodrenaggio fa male?", "No, è un trattamento molto delicato, con movimenti leggeri e lenti."),
           ("Quante sedute servono?", "Si può fare anche una seduta sola. Se vuoi un piccolo percorso, ne parliamo insieme in base a come ti senti."),
